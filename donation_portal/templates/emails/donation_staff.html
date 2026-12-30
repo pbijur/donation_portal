@@ -1,0 +1,4 @@
+<p><b>{{ payment.donor_name | e }}</b>: {{ inr(payment.total) }} ({{ payment.mode }}{% if payment.is_test %}, {{ _("test") }}{% endif %})</p>
+<ul>{% for d in donations %}<li>{{ d.trust | e }}: {{ inr(d.amount) }}</li>{% endfor %}</ul>
+<p>{{ _("Receipt") }}: {{ payment.receipt_status }}{% if payment.hold_reason %}. {{ payment.hold_reason | e }}{% endif %}</p>
+<p><a href="{{ desk_url }}">{{ _("Open {0}").format(payment.name) }}</a></p>

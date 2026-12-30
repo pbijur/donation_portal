@@ -1,0 +1,221 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-12-30 15:22:13.272277",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sb0",
+  "organisation_name",
+  "tagline",
+  "about",
+  "cb0",
+  "contact_email",
+  "contact_phone",
+  "accent_color",
+  "sb1",
+  "min_amount",
+  "pan_scan_limit",
+  "cb1",
+  "hold_until_verified",
+  "fee_percent",
+  "sb2",
+  "staff_emails",
+  "facilitation_emails",
+  "sb3",
+  "payment_mode",
+  "razorpay_key_id",
+  "cb3",
+  "razorpay_key_secret",
+  "razorpay_webhook_secret",
+  "sb4",
+  "receipt_footer"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb0",
+   "fieldtype": "Section Break",
+   "label": "Organisation"
+  },
+  {
+   "default": "Sample Foundation",
+   "fieldname": "organisation_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Organisation Name",
+   "reqd": 1
+  },
+  {
+   "default": "One gift, shared across the causes you choose.",
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "default": "We support education, health and community work through a family of trusts. Choose where your gift goes, pay once, and receive a receipt for each trust.",
+   "fieldname": "about",
+   "fieldtype": "Small Text",
+   "label": "About"
+  },
+  {
+   "fieldname": "cb0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone"
+  },
+  {
+   "default": "#6b2d5c",
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Colour"
+  },
+  {
+   "fieldname": "sb1",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "default": "100",
+   "fieldname": "min_amount",
+   "fieldtype": "Currency",
+   "label": "Minimum per Purpose",
+   "options": "INR"
+  },
+  {
+   "default": "100000",
+   "fieldname": "pan_scan_limit",
+   "fieldtype": "Currency",
+   "label": "Ask for PAN Scan above (per Trust)",
+   "options": "INR"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "hold_until_verified",
+   "fieldtype": "Check",
+   "label": "Withhold Every Receipt until Staff Verify the PAN"
+  },
+  {
+   "default": "2.36",
+   "description": "Used only for the split estimate",
+   "fieldname": "fee_percent",
+   "fieldtype": "Percent",
+   "label": "Estimated Gateway Fee",
+   "precision": "2"
+  },
+  {
+   "fieldname": "sb2",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "description": "One email address per line",
+   "fieldname": "staff_emails",
+   "fieldtype": "Small Text",
+   "label": "Email These Staff for Every Donation"
+  },
+  {
+   "description": "One email address per line",
+   "fieldname": "facilitation_emails",
+   "fieldtype": "Small Text",
+   "label": "Email These Staff for Foreign Donors"
+  },
+  {
+   "fieldname": "sb3",
+   "fieldtype": "Section Break",
+   "label": "Payments"
+  },
+  {
+   "default": "Demo",
+   "description": "Demo shows Succeed and Fail buttons and needs no Razorpay account. Live keys are refused.",
+   "fieldname": "payment_mode",
+   "fieldtype": "Select",
+   "label": "Payment Mode",
+   "options": "Demo\nRazorpay Test"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode=='Razorpay Test'",
+   "fieldname": "razorpay_key_id",
+   "fieldtype": "Data",
+   "label": "Razorpay Test Key ID"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode=='Razorpay Test'",
+   "fieldname": "razorpay_key_secret",
+   "fieldtype": "Password",
+   "label": "Razorpay Test Key Secret"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode=='Razorpay Test'",
+   "fieldname": "razorpay_webhook_secret",
+   "fieldtype": "Password",
+   "label": "Razorpay Webhook Secret"
+  },
+  {
+   "fieldname": "sb4",
+   "fieldtype": "Section Break",
+   "label": "Receipt"
+  },
+  {
+   "default": "Thank you for your generosity.",
+   "fieldname": "receipt_footer",
+   "fieldtype": "Small Text",
+   "label": "Receipt Footer"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-30 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Donation Portal",
+ "name": "Donation Portal Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Donation Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

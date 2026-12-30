@@ -1,0 +1,43 @@
+{% extends "donation_portal/templates/donation_base.html" %}
+{% block portal %}
+{% if not payment %}
+<h1>{{ _("We could not find this donation") }}</h1>
+<p>{{ _("Please use the full link from your email.") }}</p>
+<a class="dp-btn" href="/donations">{{ _("Go to donations") }}</a>
+{% else %}
+<div class="dp-error" id="dp-error" role="alert" hidden></div>
+<div id="dp-status" data-key="{{ key }}">
+{% if payment.status == "Paid" %}
+	<h1>{{ _("Thank you, {0}").format(payment.donor_name) | e }}</h1>
+	<p>{{ _("We have received your gift of {0}.").format(inr(payment.total)) }}</p>
+	<table class="dp-table">
+		<thead><tr><th>{{ _("Trust") }}</th><th>{{ _("Receipt") }}</th><th class="dp-right">{{ _("Amount") }}</th></tr></thead>
+		<tbody>{% for d in donations %}<tr><td>{{ d.trust | e }}<br><span class="dp-note">{{ _("80G eligible") if d.is_80g else _("Not 80G eligible") }}</span></td><td>{{ d.receipt_no or _("On hold") }}</td><td class="dp-right">{{ inr(d.amount) }}</td></tr>{% endfor %}</tbody>
+		<tfoot><tr><th colspan="2">{{ _("Total") }}</th><th class="dp-right">{{ inr(payment.total) }}</th></tr></tfoot>
+	</table>
+	<p class="dp-note">{{ _("Payment") }} {{ payment.name }}, {{ frappe.utils.format_date(payment.payment_date, "d MMM yyyy") }}</p>
+	{% if payment.receipt_status == "Issued" %}
+	<a class="dp-btn" href="/api/method/donation_portal.api.download_receipt?key={{ key }}">{{ _("Download receipt") }}</a>
+	{% else %}
+	<div class="dp-info"><b>{{ _("Your receipt is on hold") }}</b><p>{{ payment.hold_reason | e }}</p>
+		{% if wants_scan %}
+		<form id="dp-scan-form"><input type="file" name="pan_scan" accept=".pdf,.jpg,.jpeg,.png" required aria-label="{{ _('PAN scan') }}">
+		<button class="dp-btn">{{ _("Send PAN scan") }}</button></form>
+		{% elif scan_status == "Received" %}<p>{{ _("Your scan is with our team. We will email the receipt once it is checked.") }}</p>{% endif %}
+	</div>
+	{% endif %}
+{% else %}
+	<h1 tabindex="-1">{{ _("Payment not completed") if payment.status == "Failed" else _("Complete your payment") }}</h1>
+	<p>{{ _("Your donation of {0} is saved, but it has not been paid.").format(inr(payment.total)) }}</p>
+	{% if payment.source == "Online" %}<div class="dp-actions"><a class="dp-btn dp-plain" href="/donations">{{ _("Stop here") }}</a>
+	<button class="dp-btn" id="dp-pay">{{ _("Try again") if payment.status == "Failed" else _("Pay {0}").format(inr(payment.total)) }}</button></div>{% endif %}
+{% endif %}
+</div>
+<dialog id="dp-demo" class="dp-dialog" aria-labelledby="dp-demo-title">
+	<h2 id="dp-demo-title">{{ _("Demo payment") }}</h2>
+	<p>{{ _("This stands in for the payment page. Choose what should happen to {0}.").format(inr(payment.total)) }}</p>
+	<div class="dp-actions"><button class="dp-btn dp-plain" data-success="0">{{ _("Payment fails") }}</button><button class="dp-btn" data-success="1">{{ _("Payment succeeds") }}</button></div>
+</dialog>
+<script src="/assets/donation_portal/js/portal.js?v={{ asset_version }}" defer></script>
+{% endif %}
+{% endblock %}

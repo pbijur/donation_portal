@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+body { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 11pt; color: #222; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 6px 4px; text-align: left; vertical-align: top; }
+.right { text-align: right; }
+.sample { border: 1px solid #a33; color: #a33; padding: 6px 10px; text-align: center; margin-bottom: 18px; }
+h1 { font-size: 17pt; margin: 0; } h2 { font-size: 12.5pt; margin: 0 0 4px; }
+.trust { border-top: 2px solid {{ settings.accent_color or "#6b2d5c" }}; padding-top: 10px; margin-top: 22px; page-break-inside: avoid; }
+.lines td, .lines th { border-bottom: 1px solid #ddd; } .muted { color: #555; font-size: 10pt; }
+</style></head><body>
+<div class="sample">{{ _("PROTOTYPE RECEIPT: not valid for tax purposes") }}</div>
+<table><tr>
+	<td><h1>{{ settings.organisation_name | e }}</h1><div class="muted">{{ _("Donation receipt") }}</div></td>
+	<td class="right">{{ _("Payment") }} {{ payment.name }}<br>{{ frappe.utils.format_date(payment.payment_date, "d MMM yyyy") }}</td>
+</tr></table>
+<p><b>{{ payment.donor_name | e }}</b><br>{{ payment.address | e }}<br>{{ _("PAN") }}: {{ payment.pan | e }}</p>
+<p class="muted">{{ _("Paid by") }} {{ payment.mode }}{% if payment.payment_id or payment.reference_no %}, {{ _("reference") }} {{ (payment.payment_id or payment.reference_no) | e }}{% endif %}</p>
+{% for d in donations %}{% set trust = trusts[d.trust] %}
+<div class="trust">
+	<table><tr>
+		<td><h2>{{ trust.trust_name | e }}</h2><div class="muted">{% if trust.address %}{{ trust.address | e }}<br>{% endif %}{% if trust.registration_no %}{{ _("Registration") }} {{ trust.registration_no | e }}<br>{% endif %}{% if trust.trust_pan %}{{ _("PAN") }} {{ trust.trust_pan | e }}{% endif %}</div></td>
+		<td class="right">{{ _("Receipt") }} <b>{{ d.receipt_no }}</b><br>{{ frappe.utils.format_date(d.receipt_date, "d MMM yyyy") }}</td>
+	</tr></table>
+	<table class="lines">
+		{% for row in d["items"] %}<tr><td>{{ row.purpose_name | e }}</td><td class="right">{{ inr(row.amount) }}</td></tr>{% endfor %}
+		<tr><th>{{ _("Total for this trust") }}</th><th class="right">{{ inr(d.amount) }}</th></tr>
+	</table>
+	<p class="muted">{% if d.is_80g %}{{ _("This trust is eligible for 80G deduction.") }}{% if trust.approval_no %} {{ _("Approval number") }} {{ trust.approval_no | e }}.{% endif %}{% else %}{{ _("This trust is not eligible for 80G deduction.") }}{% endif %}{% if trust.receipt_notice %} {{ trust.receipt_notice | e }}{% endif %}</p>
+</div>
+{% endfor %}
+<table style="margin-top:18px"><tr><th>{{ _("Total donated") }}</th><th class="right">{{ inr(payment.total) }}</th></tr></table>
+<p class="muted">{{ settings.receipt_footer | e }}</p>
+</body></html>

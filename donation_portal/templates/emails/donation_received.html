@@ -1,0 +1,17 @@
+<p>{{ _("Dear {0},").format(payment.donor_name | e) }}</p>
+<p>{{ _("Thank you for your gift of {0} to {1}.").format(inr(payment.total), settings.organisation_name | e) }}</p>
+<table style="width:100%;border-collapse:collapse">
+{% for d in donations %}
+<tr>
+	<td style="padding:8px 0;border-bottom:1px solid #ddd">{{ d.trust | e }}{% if d.receipt_no %}<br><small>{{ _("Receipt") }} {{ d.receipt_no }}</small>{% endif %}</td>
+	<td style="padding:8px 0;border-bottom:1px solid #ddd;text-align:right">{{ inr(d.amount) }}</td>
+</tr>
+{% endfor %}
+</table>
+{% if payment.receipt_status == "Issued" %}
+<p>{{ _("Your receipt is attached.") }}</p>
+{% else %}
+<p><b>{{ _("Your receipt is on hold.") }}</b> {{ payment.hold_reason | e }}</p>
+{% endif %}
+<p><a href="{{ status_url }}">{{ _("View this donation") }}</a></p>
+{% if payment.is_test %}<p><small>{{ _("This was a test payment. No money was taken.") }}</small></p>{% endif %}

@@ -1,0 +1,208 @@
+{
+ "app": "donation_portal",
+ "charts": [],
+ "content": "[{\"id\": \"dph\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Donation Portal</b></span>\", \"col\": 12}}, {\"id\": \"dps0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payments\", \"col\": 3}}, {\"id\": \"dps1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Donations by Trust\", \"col\": 3}}, {\"id\": \"dps2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Donors\", \"col\": 3}}, {\"id\": \"dps3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Foreign Donor Enquiries\", \"col\": 3}}, {\"id\": \"dps4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Donation Register\", \"col\": 3}}, {\"id\": \"dps5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trusts\", \"col\": 3}}, {\"id\": \"dps6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purposes\", \"col\": 3}}, {\"id\": \"dps7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Settings\", \"col\": 3}}]",
+ "creation": "2026-12-30 15:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "heart",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Donation Portal",
+ "links": [],
+ "modified": "2026-12-30 16:00:00",
+ "modified_by": "Administrator",
+ "module": "Donation Portal",
+ "name": "Donation Portal",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Donation Manager"
+  },
+  {
+   "role": "Donation Viewer"
+  }
+ ],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "doc_view": "List",
+   "label": "Payments",
+   "link_to": "Donation Payment",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Donations by Trust",
+   "link_to": "Donation",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Donors",
+   "link_to": "Donor",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Foreign Donor Enquiries",
+   "link_to": "Donation Interest",
+   "type": "DocType"
+  },
+  {
+   "label": "Donation Register",
+   "link_to": "Donation Register",
+   "type": "Report"
+  },
+  {
+   "doc_view": "List",
+   "label": "Trusts",
+   "link_to": "Donation Trust",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Purposes",
+   "link_to": "Donation Purpose",
+   "type": "DocType"
+  },
+  {
+   "label": "Settings",
+   "link_to": "Donation Portal Settings",
+   "type": "DocType"
+  }
+ ],
+ "sidebar_items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "house",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Home",
+   "link_to": "Donation Portal",
+   "link_type": "Workspace",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "credit-card",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Payments",
+   "link_to": "Donation Payment",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "heart",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Donations by Trust",
+   "link_to": "Donation",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "users-round",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Donors",
+   "link_to": "Donor",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "mail",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Foreign Donor Enquiries",
+   "link_to": "Donation Interest",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "chart-column",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Donation Register",
+   "link_to": "Donation Register",
+   "link_type": "Report",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "store",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Trusts",
+   "link_to": "Donation Trust",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "funnel",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Purposes",
+   "link_to": "Donation Purpose",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "settings",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Settings",
+   "link_to": "Donation Portal Settings",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  }
+ ],
+ "standard": 1,
+ "title": "Donation Portal",
+ "type": "Workspace"
+}

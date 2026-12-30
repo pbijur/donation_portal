@@ -1,0 +1,25 @@
+{% extends "templates/web.html" %}
+{% block head_include %}
+{{ super() }}
+<link rel="stylesheet" href="/assets/donation_portal/css/portal.css?v={{ asset_version }}">
+<meta name="referrer" content="same-origin">
+{% endblock %}
+{% block navbar %}
+<header class="dp-top" style="--dp-accent: {{ accent }}">
+	<div class="dp-wrap">
+		<a class="dp-brand" href="/donations">{{ settings.organisation_name | e }}</a>
+		{% if settings.payment_mode == "Demo" %}<span class="dp-flag">{{ _("Demo: no real payments") }}</span>
+		{% else %}<span class="dp-flag">{{ _("Test payments only") }}</span>{% endif %}
+	</div>
+</header>
+{% endblock %}
+{% block page_content %}
+<div class="dp" style="--dp-accent: {{ accent }}">{% block portal %}{% endblock %}</div>
+{% endblock %}
+{% block footer %}
+<footer class="dp-foot"><div class="dp-wrap">
+	<span>{{ settings.organisation_name | e }}</span>
+	{% if settings.contact_email %}<a href="mailto:{{ settings.contact_email | e }}">{{ settings.contact_email | e }}</a>{% endif %}
+	{% if settings.contact_phone %}<span>{{ settings.contact_phone | e }}</span>{% endif %}
+</div></footer>
+{% endblock %}

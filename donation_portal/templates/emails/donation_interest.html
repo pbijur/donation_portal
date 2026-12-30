@@ -1,0 +1,5 @@
+<p>{{ _("A foreign passport holder would like to donate. No payment was taken.") }}</p>
+<p><b>{{ interest.full_name | e }}</b> ({{ interest.country | e }})<br>{{ interest.email | e }}<br>{{ interest.mobile | e }}</p>
+<ul>{% for d in interest["items"] %}<li>{{ d.trust | e }}, {{ d.purpose_name | e }}: {{ inr(d.amount) }}</li>{% endfor %}</ul>
+{% if interest.message %}<p>{{ interest.message | e }}</p>{% endif %}
+<p><a href="{{ desk_url }}">{{ _("Open {0}").format(interest.name) }}</a></p>

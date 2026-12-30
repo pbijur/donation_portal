@@ -1,0 +1,68 @@
+{% extends "donation_portal/templates/donation_base.html" %}
+{% macro field(name, label, type="text", auto="", span=1, extra="") %}
+<label class="dp-field{{ ' dp-span' if span == 2 }}"><span>{{ label }}</span>
+<input name="{{ name }}" type="{{ type }}" autocomplete="{{ auto }}" {{ extra | safe }}></label>
+{% endmacro %}
+{% block portal %}
+<ol class="dp-steps" id="dp-steps">
+	<li>{{ _("Your details") }}</li><li>{{ _("Choose causes") }}</li><li>{{ _("Review") }}</li>
+</ol>
+<div class="dp-error" id="dp-error" role="alert" hidden></div>
+<form id="dp-form" novalidate>
+	<section data-step="0">
+		<h1 tabindex="-1">{{ _("Your details") }}</h1>
+		<fieldset class="dp-choice"><legend>{{ _("Which passport do you hold?") }}</legend>
+			<label><input type="radio" name="passport_type" value="Indian" checked> {{ _("Indian") }}</label>
+			<label><input type="radio" name="passport_type" value="Foreign"> {{ _("Any other country") }}</label>
+		</fieldset>
+		<p class="dp-info" data-only="Foreign">{{ _("We cannot take online donations from foreign passport holders. Tell us what you would like to support and our team will contact you.") }}</p>
+		<div class="dp-grid">
+			{{ field("donor_name", _("Full name"), auto="name", extra="required") }}
+			{{ field("email", _("Email"), "email", "email", extra="required") }}
+			{{ field("mobile", _("Mobile"), "tel", "tel", extra="required") }}
+			<div data-only="Indian">{{ field("pan", _("PAN"), extra='required maxlength="10" placeholder="ABCPD1234E" class="dp-upper"') }}</div>
+			<div data-only="Foreign">{{ field("country", _("Passport country"), extra="required") }}</div>
+			{{ field("address_line", _("Address"), auto="street-address", span=2, extra="required") }}
+			<div data-only="Indian">{{ field("city", _("City"), auto="address-level2", extra="required") }}</div>
+			<div data-only="Indian">{{ field("state", _("State"), auto="address-level1", extra="required") }}</div>
+			<div data-only="Indian">{{ field("pincode", _("PIN code"), auto="postal-code", extra='required inputmode="numeric" maxlength="6"') }}</div>
+		</div>
+	</section>
+	<section data-step="1" hidden>
+		<h1 tabindex="-1">{{ _("Choose where your gift goes") }}</h1>
+		<p>{{ _("Enter an amount beside each cause you want to support. The minimum for each is {0}.").format(inr(settings.min_amount)) }}</p>
+		{% for trust in catalogue %}
+		<fieldset class="dp-trust"><legend>{{ trust.name | e }}</legend>
+			<p class="dp-note">{{ _("Eligible for 80G deduction") if trust.is_80g else _("Not eligible for 80G deduction") }}</p>
+			{% for p in trust.purposes %}
+			<div class="dp-cause">
+				<label for="{{ p.name }}"><b>{{ p.purpose_name | e }}</b><span>{{ (p.description or "") | e }}</span></label>
+				<div class="dp-amount"><span aria-hidden="true">₹</span>
+				<input id="{{ p.name }}" type="number" inputmode="decimal" min="0" step="1" data-purpose="{{ p.name }}" data-label="{{ p.purpose_name | e }}" data-trust="{{ trust.name | e }}" {% if p.suggested_amount %}placeholder="{{ p.suggested_amount | int }}"{% endif %}></div>
+			</div>
+			{% endfor %}
+		</fieldset>
+		{% endfor %}
+		<p class="dp-total" aria-live="polite">{{ _("Total") }} <b id="dp-total">₹0</b></p>
+	</section>
+	<section data-step="2" hidden>
+		<h1 tabindex="-1">{{ _("Review your donation") }}</h1>
+		<div id="dp-review"></div>
+		<div id="dp-scan" class="dp-info" hidden>
+			<b>{{ _("PAN scan needed") }}</b>
+			<p>{{ _("Your gift to one trust is above {0}, so we need a scan of your PAN card. PDF, JPG or PNG, up to 5 MB.").format(inr(settings.pan_scan_limit)) }}</p>
+			<input type="file" name="pan_scan" accept=".pdf,.jpg,.jpeg,.png" aria-label="{{ _('PAN scan') }}">
+			<p>{{ _("You can still donate without it. We will hold your receipt until we receive the scan.") }}</p>
+		</div>
+		<label class="dp-field" data-only="Foreign"><span>{{ _("Message (optional)") }}</span><textarea name="message" rows="3"></textarea></label>
+		<label class="dp-check" data-only="Indian"><input type="checkbox" name="consent"> <span>{{ _("You may contact me if you need to check my identity details.") }}</span></label>
+	</section>
+	<div class="dp-actions">
+		<button type="button" class="dp-btn dp-plain" id="dp-back" hidden>{{ _("Back") }}</button>
+		<button type="submit" class="dp-btn" id="dp-next">{{ _("Continue") }}</button>
+	</div>
+</form>
+<section id="dp-thanks" hidden><h1 tabindex="-1">{{ _("Thank you. We will be in touch.") }}</h1><p>{{ _("Your reference is") }} <b id="dp-reference"></b>. {{ _("No payment has been taken.") }}</p></section>
+<script type="application/json" id="dp-config">{{ config | tojson }}</script>
+<script src="/assets/donation_portal/js/portal.js?v={{ asset_version }}" defer></script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "donation_portal/templates/donation_base.html" %}
+{% block portal %}
+<section class="dp-hero">
+	<h1>{{ settings.tagline | e }}</h1>
+	<p>{{ settings.about | e }}</p>
+	{% if catalogue %}<a class="dp-btn" href="/donate">{{ _("Donate now") }}</a>{% endif %}
+</section>
+{% if catalogue %}
+<section>
+	<h2>{{ _("Where your gift can go") }}</h2>
+	<div class="dp-trusts">
+	{% for trust in catalogue %}
+		<article>
+			<h3>{{ trust.name | e }}</h3>
+			<p>{{ trust.description | e }}</p>
+			<ul>{% for p in trust.purposes %}<li>{{ p.purpose_name | e }}</li>{% endfor %}</ul>
+			<p class="dp-note">{{ _("Eligible for 80G deduction") if trust.is_80g else _("Not eligible for 80G deduction") }}</p>
+		</article>
+	{% endfor %}
+	</div>
+</section>
+{% else %}
+<p>{{ _("There are no causes to show yet. Staff can add trusts, or load samples, from Donation Portal Settings.") }}</p>
+{% endif %}
+{% endblock %}
